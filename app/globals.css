@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* STUDY NOTE: colour "tokens". Defining them here creates classes such as
+   bg-indigo, text-ink and border-line. Change a value once, it changes everywhere. */
+@theme {
+  --color-indigo: #212842;
+  --color-cream: #f0e7d5;
+  --color-gold: #caac4b;
+  --color-ink: #1a1c2e;
+  --color-muted: #6b6254; /* darkened so small text stays readable on cream */
+  --color-line: #dbd0bc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  /* Dark outline on light surfaces, where gold would be hard to see. */
+  .on-light :focus-visible {
+    outline-color: var(--color-indigo);
+  }
+}
+
+/* Paper grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 3.5rem;
+    }
+  }
+
+  .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  /* Small uppercase label with a short gold rule in front */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  /* Gold underline for the emphasised words (gold text on cream is unreadable) */
+  .mark-gold {
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-gold:hover {
+    background: #d8bd63;
+  }
+  .btn-dark {
+    background: var(--color-indigo);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background: var(--color-ink);
+  }
+  .btn-outline {
+    border-color: currentColor;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-gold);
+  }
+
+  /* Job listings are full-width rows, never cards */
+  .job-row {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .job-row:hover,
+  .job-row:focus-visible {
+    border-left-color: var(--color-gold);
+    background: rgb(255 255 255 / 0.45);
+  }
+  .job-arrow {
+    transition: transform 0.2s, color 0.2s;
+  }
+  .job-row:hover .job-arrow {
+    transform: translateX(5px);
+  }
+  @media (min-width: 768px) {
+    .job-row {
+      grid-template-columns: 2.5rem 1fr 10rem 10rem 7rem auto;
+      gap: 1.5rem;
+    }
+  }
+}
+
+/* The outer rings drift very slowly; the logo itself stays still */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  transform-origin: 400px 400px;
+  animation: orbit linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orbit {
+    animation: none;
+  }
+}
